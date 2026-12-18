@@ -509,7 +509,7 @@ main.screen{overflow-x:clip}
   <div class="btns"><button class="btn del" id="tmr-cancel" type="button">ביטול הטיימר</button><button class="btn" id="tmr-plus" type="button">+1 דקה</button><button class="btn primary" id="tmr-close" type="button">סגירה</button></div>
 </div></dialog>
 <dialog id="dlg-onboard" class="full" aria-label="התחלה"><div class="dlg" id="o-body"></div></dialog>
-<script>window.LOCAL_APP = 1; window.APP_BUILD = 4;</script>
+<script>window.LOCAL_APP = 1; window.APP_BUILD = 5;</script>
 <script src="core.js"></script>
 <script>
 'use strict';
@@ -904,6 +904,7 @@ function askApplied(){
     ['✓ הגשתי', () => { act(j, 'apply'); toast('✓ נשמר בהגשות', {undo: undoLast}); }],
     ['🔖 עוד לא, לשמור להמשך', () => { act(j, 'save'); toast('🔖 נשמר להמשך'); }],
     ['✕ לא מתאים', () => { act(j, 'no'); if($('dlg-deck').open && pref('noReason')) whyAsk(j); }],
+    ['💳 אי אפשר להגיש, בתשלום (VIP)', () => { act(j, 'no'); const d = ל.decisionOf(DECS(), j.id); if(d) saveRecs('decs', [Object.assign({}, d, {reason: 'בתשלום (VIP)'})]); toast('💳 הוסר. הסוכן ילמד לא להביא כאלה'); }],
   ], '', j.titleHe || j.title);
   renderDeck();
 }
