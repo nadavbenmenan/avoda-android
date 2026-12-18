@@ -38,6 +38,7 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+        <activity android:name=".FormActivity" android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode" />
         <receiver android:name=".AlarmReceiver" android:exported="false" />
         <receiver android:name=".AlarmStopReceiver" android:exported="false" />
         <receiver android:name=".BootReceiver" android:exported="false">

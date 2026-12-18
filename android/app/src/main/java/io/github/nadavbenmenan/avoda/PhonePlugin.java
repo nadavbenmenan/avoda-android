@@ -304,6 +304,32 @@ public class PhonePlugin extends Plugin {
         try { startActivityForResult(call, i, "treePicked"); } catch (Exception e) { call.reject("no picker"); }
     }
 
+    /** טופס הגשה בתוך האפליקציה (FormActivity). הסקריפט וקו"ח נשמרים במטמון (גדולים מדי ל-Intent). מחזיר {submitted} בסגירה */
+    @PluginMethod
+    public void applyForm(PluginCall call) {
+        try {
+            File d = new File(getContext().getCacheDir(), "form"); d.mkdirs();
+            File js = new File(d, "fill.js");
+            writeAtomic(js, call.getString("script", "").getBytes(StandardCharsets.UTF_8));
+            String b64 = call.getString("cvB64", "");
+            File cv = b64.isEmpty() ? null : FormActivity.writeCv(new File(d, "cv"), call.getString("cvName", "CV.pdf"), b64);
+            Intent i = new Intent(getContext(), FormActivity.class);
+            i.putExtra("url", call.getString("url"));
+            i.putExtra("script", js.getAbsolutePath());
+            i.putExtra("cv", cv != null ? cv.getAbsolutePath() : "");
+            startActivityForResult(call, i, "formDone");
+        } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
+    }
+
+    @com.getcapacitor.annotation.ActivityCallback
+    private void formDone(PluginCall call, androidx.activity.result.ActivityResult res) {
+        if (call == null) return;
+        JSObject r = new JSObject();
+        Intent data = res.getData();
+        r.put("submitted", data != null && data.getBooleanExtra("submitted", false));
+        call.resolve(r);
+    }
+
     @com.getcapacitor.annotation.ActivityCallback
     private void treePicked(PluginCall call, androidx.activity.result.ActivityResult res) {
         if (call == null) return;
