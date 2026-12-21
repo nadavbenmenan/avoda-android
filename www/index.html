@@ -546,7 +546,7 @@ html.desk dialog.full#dlg-deck{inset:0;margin:auto;width:min(620px,94vw);height:
   <div class="btns"><button class="btn del" id="tmr-cancel" type="button">ביטול הטיימר</button><button class="btn" id="tmr-plus" type="button">+1 דקה</button><button class="btn primary" id="tmr-close" type="button">סגירה</button></div>
 </div></dialog>
 <dialog id="dlg-onboard" class="full" aria-label="התחלה"><div class="dlg" id="o-body"></div></dialog>
-<script>window.LOCAL_APP = 1; window.APP_BUILD = 13;</script>
+<script>window.LOCAL_APP = 1; window.APP_BUILD = 14;</script>
 <script src="core.js"></script>
 <script>
 'use strict';
@@ -917,7 +917,7 @@ document.querySelector('.tacts').addEventListener('click', e => {
   fly($('dk-area').querySelector('.tcard:not(.back)'), k);
 });
 /** ✕: סיבה בלחיצה אחת (לא חובה). נעלם לבד אחרי 7 שניות */
-const WHY = ['📍 רחוק', '🧭 ניסיון לא מתאים', '🎯 לא התחום שלי', '🎚️ בכיר מדי', '🏢 החברה', '💰 שכר', '💳 בתשלום (VIP)'];
+const WHY = ['📮 כבר הגשתי לחברה', '📍 רחוק', '🧭 ניסיון לא מתאים', '🎯 לא התחום שלי', '🎚️ בכיר מדי', '🏢 החברה', '💰 שכר', '💳 בתשלום (VIP)'];
 let whyT = null;
 function whyAsk(j){
   const box = $('dk-why'); clearTimeout(whyT);
